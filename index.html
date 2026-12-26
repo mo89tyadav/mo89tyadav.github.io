@@ -95,6 +95,9 @@ a{color:inherit}
 .tape{position:absolute;top:-9px;left:50%;margin-left:-42px;width:84px;height:25px;background:var(--tape);transform:rotate(-3deg)}
 @media (max-width:900px){.polas{min-height:330px;max-width:460px}}
 @media (max-width:460px){.pola{width:68%}.polas{min-height:300px}}
+.polas.one{min-height:0;display:flex;justify-content:center;align-items:flex-start;padding-top:10px}
+.polas.one .pola{position:relative;right:auto;top:auto;width:100%;max-width:330px;transform:rotate(2.5deg)}
+@media (max-width:900px){.polas.one{justify-content:flex-start}}
 
 /* stat tiles */
 .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:46px}
@@ -155,6 +158,36 @@ a{color:inherit}
 .impblock li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .impblock li b{font-family:var(--display);font-weight:700;font-size:1.02rem;letter-spacing:-.02em}
 
+
+/* campaign pinboard */
+.filters{margin-top:20px;padding:16px 18px;background:var(--card);box-shadow:0 2px 10px rgba(29,36,51,.05)}
+.frow{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.flab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-width:78px}
+.fpills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{font:inherit;font-size:12.5px;line-height:1;padding:7px 11px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;border-radius:2px}
+.pill:hover{border-color:var(--ink);color:var(--ink)}
+.pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fcount{font-size:12.5px;color:var(--muted);margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+@media (max-width:900px){.board{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.board{grid-template-columns:1fr}}
+.pin[hidden]{display:none !important}
+.pin{background:var(--tint,var(--yellow));padding:10px 10px 0;box-shadow:0 6px 18px rgba(29,36,51,.12);transform:rotate(var(--tilt,0deg));transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column}
+.pin:hover{transform:rotate(0deg) translateY(-3px);box-shadow:0 12px 26px rgba(29,36,51,.18)}
+.pin__photo{margin:0;background:var(--paper2)}
+.pin__photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pin__text{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px;background:rgba(255,255,255,.55)}
+.pin__big{font-size:34px;font-weight:700;line-height:1;color:var(--ink)}
+.pin__text--quiet{background:rgba(255,255,255,.4)}
+.pin__scr{font-family:var(--script);font-size:25px;line-height:1.25;color:var(--ink)}
+.pin__note{padding:13px 6px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+.pin__meta{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--coral)}
+.pin__ttl{font-size:16px;line-height:1.22}
+.pin__why{font-size:13px;line-height:1.45;color:var(--muted)}
+.pin__res{font-size:23px;font-weight:700;line-height:1;margin-top:auto;padding-top:8px;color:var(--ink)}
+.pin__reslabel{font-size:12px;line-height:1.4;color:var(--muted)}
+.fnone{margin-top:26px;font-size:14px;color:var(--muted)}
+
 /* all campaigns */
 .allc{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
 @media (max-width:900px){.allc{grid-template-columns:repeat(2,1fr)}}
@@ -206,7 +239,7 @@ a{color:inherit}
   <div class="wrap">
     <div class="hero">
       <div>
-        <p class="role">Influencer Marketing Specialist, Emergent</p>
+        <p class="role">Growth &amp; Marketing at Emergent</p>
         <h1>Most of my best numbers were never <span class="hl">paid</span> for.</h1>
         <p class="intro">Three years across Spinny, EMotorad and Cars24, building creator programmes and campaigns that travelled a lot further than the budget behind them.</p>
         <div class="btnrow">
@@ -215,15 +248,11 @@ a{color:inherit}
           <a class="btn" href="#work" data-go="work" style="border-color:transparent;padding-left:4px">See the work →</a>
         </div>
       </div>
-      <div class="polas">
-        <figure class="pola a">
-          <img src="img/boats24.jpg" alt="A Cars24 branded boat carrying people down a flooded Gurugram street">
-          <figcaption>zero media spend</figcaption>
-        </figure>
+      <div class="polas one">
         <figure class="pola b">
           <span class="tape"></span>
-          <img src="img/mohit.jpg" alt="Mohit Yadav">
-          <figcaption>now at Emergent</figcaption>
+          <img src="img/summit.jpg" alt="Mohit Yadav holding an award at the Brand India Summit">
+          <figcaption>Brand India Summit</figcaption>
         </figure>
       </div>
     </div>
@@ -265,7 +294,7 @@ a{color:inherit}
         <button class="btn solid" type="button" id="closeMail">mo89t.yadav@gmail.com</button>
         <a class="btn" href="https://www.linkedin.com/in/mo89tyadav/">LinkedIn ↗</a>
       </div>
-      <p class="foot">+91 98713 51831 · <a href="https://cars24influencerdashboard.netlify.app">cars24influencerdashboard.netlify.app</a></p>
+      <p class="foot"><a href="https://cars24influencerdashboard.netlify.app">cars24influencerdashboard.netlify.app</a></p>
     </div>
   </div>
 </section>
@@ -580,32 +609,298 @@ a{color:inherit}
 <section class="panel" id="p-campaigns">
   <div class="wrap">
     <h2 class="ptitle">All campaigns</h2>
-    <p class="psub">everything from three years, the small ones included</p>
-    <div class="allc">
-      <div class="cc"><p class="b">Cars24</p><h4>The AI challan billboards</h4><p class="r">Jaipur and Gurugram · ₹23,000 Cr+ flagged in week one · 237M+ organic views</p></div>
-      <div class="cc"><p class="b">Cars24</p><h4>Boats24</h4><p class="r">Gurugram floods · 7.17M+ Instagram views · 20+ national outlets</p></div>
-      <div class="cc"><p class="b">Cars24</p><h4>The creator engine</h4><p class="r">Always on · 139M+ views · ₹0.05 cost per view at the floor</p></div>
-      <div class="cc"><p class="b">Cars24</p><h4>Vikram ka Vaada</h4><p class="r">Brand film · 38.5M+ views · 700+ creator and page posts</p></div>
-      <div class="cc"><p class="b">Cars24</p><h4>Before ADAS, there were DADAS</h4><p class="r">Father's Day out of home · 12M+ views · 250+ pages seeded</p></div>
-      <div class="cc"><p class="b">Cars24</p><h4>Aalam Bhai, Gaurav Gera</h4><p class="r">Creator film and paid · 5.12% CTR · 10.6M+ paid views</p></div>
-      <div class="cc"><p class="b">Cars24</p><h4>Humans in the mirror, HYROX Delhi</h4><p class="r">Experiential · 30K+ attendees · 493K+ LinkedIn impressions</p></div>
-      <div class="cc"><p class="b">Cars24</p><h4>A Crashfree India</h4><p class="r">Dhoni's birthday, Chennai · 3.2M+ social views · 731K+ LinkedIn</p></div>
-      <div class="cc"><p class="b">Cars24</p><h4>Bappa Ki Savari</h4><p class="r">Ganesh Chaturthi with Khetwadicha Raja · 8M+ organic views</p></div>
-      <div class="cc"><p class="b">Cars24</p><h4>Pre Delivery Inspection film</h4><p class="r">Akbar and Birbal, horses traded for horsepower · distribution</p></div>
-      <div class="cc"><p class="b">Cars24</p><h4>Cars24 × Vijay Deverakonda</h4><p class="r">Ranabaali collaboration · Telugu markets, Bengaluru, Hyderabad, Pune</p></div>
-      <div class="cc"><p class="b">Spinny</p><h4>India's Got Latent</h4><p class="r">First official sponsor · 25M+ views · 1,032% search lift</p></div>
-      <div class="cc"><p class="b">Spinny</p><h4>God Promise, Sachin Tendulkar</h4><p class="r">50M+ views through influencer and meme amplification</p></div>
-      <div class="cc"><p class="b">Spinny</p><h4>The creator programme</h4><p class="r">20 to 150+ partnerships a month · 200M+ views in 16 months</p></div>
-      <div class="cc"><p class="b">Spinny</p><h4>Premium creator collaborations</h4><p class="r">The standing top tier roster across Instagram and YouTube</p></div>
-      <div class="cc"><p class="b">Spinny</p><h4>Micro creator partnerships</h4><p class="r">#SpinnyCollab · the volume layer under the premium roster</p></div>
-      <div class="cc"><p class="b">Spinny</p><h4>Spinny Partners</h4><p class="r">B2B dealer page · 20+ dealer testimonial shoots across India</p></div>
-      <div class="cc"><p class="b">Spinny</p><h4>Concerts and campuses</h4><p class="r">Papon · Satinder Sartaaj · JLN marathon · IIT Delhi · MDI Delhi</p></div>
-      <div class="cc"><p class="b">Spinny</p><h4>Cricket Asia Cup</h4><p class="r">2025 · topical content through the tournament</p></div>
-      <div class="cc"><p class="b">Spinny</p><h4>In house originals</h4><p class="r">Topical, trending and Pick of the Week formats on owned channels</p></div>
-      <div class="cc"><p class="b">EMotorad</p><h4>Creator launch, Vyper</h4><p class="r">5M+ views in the launch window · 32.9M across two months</p></div>
-      <div class="cc"><p class="b">EMotorad</p><h4>In house originals</h4><p class="r">Cinematic owned content for the electric cycle category</p></div>
-      <div class="cc"><p class="b">Rajasthan Royals</p><h4>IPL match days</h4><p class="r">Live Twitter during matches · 30% year on year engagement lift</p></div>
+    <p class="psub">the full wall. filter it, or read it straight down</p>
+
+    <div class="filters">
+      <div class="frow">
+        <p class="flab">By the job</p>
+        <div class="fpills" id="jobPills">
+          <button type="button" class="pill on" data-job="all">All</button>
+          <button type="button" class="pill" data-job="creators">Creators &amp; influence</button>
+          <button type="button" class="pill" data-job="moment">Moment marketing</button>
+          <button type="button" class="pill" data-job="brand">Brand building</button>
+          <button type="button" class="pill" data-job="trust">Trust &amp; proof</button>
+          <button type="button" class="pill" data-job="ground">On ground &amp; events</button>
+          <button type="button" class="pill" data-job="purpose">Road safety</button>
+          <button type="button" class="pill" data-job="growth">Growth &amp; retail</button>
+        </div>
+      </div>
+      <div class="frow">
+        <p class="flab">By medium</p>
+        <div class="fpills" id="medPills">
+          <button type="button" class="pill on" data-medium="all">All</button>
+          <button type="button" class="pill" data-medium="social">Creator &amp; social</button>
+          <button type="button" class="pill" data-medium="ooh">Out of home</button>
+          <button type="button" class="pill" data-medium="films">Brand films</button>
+          <button type="button" class="pill" data-medium="ground">On ground</button>
+          <button type="button" class="pill" data-medium="owned">Owned content</button>
+        </div>
+      </div>
+      <p class="fcount" id="fCount">23 of 23 campaigns · newest first</p>
     </div>
+
+    <div class="board" id="board">
+      <article class="pin" data-job="moment" data-medium="ooh" style="--tint:var(--yellow);--tilt:-1.4deg">
+        <figure class="pin__photo">
+          <img src="img/challan.jpg" alt="The AI challan billboards" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Cars24 · 2026</p>
+          <h4 class="pin__ttl">The AI challan billboards</h4>
+          <p class="pin__why">Nobody wants to engage with a brand. Every driver wants to know if they have a fine.</p>
+          <p class="pin__res num">237M+</p>
+          <p class="pin__reslabel">organic views · ₹23,000 Cr+ flagged in week one</p>
+        </div>
+      </article>
+      <article class="pin" data-job="moment" data-medium="ground" style="--tint:var(--pink);--tilt:1.1deg">
+        <figure class="pin__photo">
+          <img src="img/boats24.jpg" alt="Boats24" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Cars24 · 2026</p>
+          <h4 class="pin__ttl">Boats24</h4>
+          <p class="pin__why">Help arriving exactly where people were stuck.</p>
+          <p class="pin__res num">7.17M+</p>
+          <p class="pin__reslabel">Instagram views · 20+ national outlets</p>
+        </div>
+      </article>
+      <article class="pin" data-job="creators" data-medium="social" style="--tint:var(--mint);--tilt:-0.8deg">
+        <div class="pin__text">
+          <p class="pin__big num">139M+</p>
+        </div>
+        <div class="pin__note">
+          <p class="pin__meta">Cars24 · 2026</p>
+          <h4 class="pin__ttl">The creator engine</h4>
+          <p class="pin__why">Always on beat the campaign burst, every month.</p>
+          <p class="pin__reslabel">views · ₹0.05 per view at the floor</p>
+        </div>
+      </article>
+      <article class="pin" data-job="brand" data-medium="films" style="--tint:var(--blue);--tilt:1.6deg">
+        <figure class="pin__photo">
+          <img src="img/betaal.jpg" alt="Vikram ka Vaada" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Cars24 · 2026</p>
+          <h4 class="pin__ttl">Vikram ka Vaada</h4>
+          <p class="pin__why">A brand film the creators finished for us.</p>
+          <p class="pin__res num">38.5M+</p>
+          <p class="pin__reslabel">views · 700+ creator and page posts</p>
+        </div>
+      </article>
+      <article class="pin" data-job="moment" data-medium="ooh" style="--tint:var(--yellow);--tilt:-1.1deg">
+        <figure class="pin__photo">
+          <img src="img/dadas.jpg" alt="Before ADAS, there were DADAS" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Cars24 · 2026</p>
+          <h4 class="pin__ttl">Before ADAS, there were DADAS</h4>
+          <p class="pin__why">Dads, the original driving assistants.</p>
+          <p class="pin__res num">12M+</p>
+          <p class="pin__reslabel">views · 250+ pages seeded</p>
+        </div>
+      </article>
+      <article class="pin" data-job="trust" data-medium="social" style="--tint:var(--pink);--tilt:0.9deg">
+        <figure class="pin__photo">
+          <img src="img/gera.jpg" alt="Aalam Bhai, Gaurav Gera" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Cars24 · 2026</p>
+          <h4 class="pin__ttl">Aalam Bhai, Gaurav Gera</h4>
+          <p class="pin__why">A promise gets believed when someone tries to break it.</p>
+          <p class="pin__res num">5.12%</p>
+          <p class="pin__reslabel">CTR · 10.6M+ paid views</p>
+        </div>
+      </article>
+      <article class="pin" data-job="ground" data-medium="ground" style="--tint:var(--mint);--tilt:-1.4deg">
+        <figure class="pin__photo">
+          <img src="img/hyrox.jpg" alt="Humans in the mirror" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Cars24 · 2026</p>
+          <h4 class="pin__ttl">Humans in the mirror</h4>
+          <p class="pin__why">At HYROX Delhi, the mirror did the talking.</p>
+          <p class="pin__res num">30K+</p>
+          <p class="pin__reslabel">attendees · 493K+ LinkedIn impressions</p>
+        </div>
+      </article>
+      <article class="pin" data-job="purpose" data-medium="ooh" style="--tint:var(--blue);--tilt:1.1deg">
+        <figure class="pin__photo">
+          <img src="img/dhoni.jpg" alt="A Crashfree India" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Cars24 · 2026</p>
+          <h4 class="pin__ttl">A Crashfree India</h4>
+          <p class="pin__why">Dhoni, drawn from the road safety signs we ignore.</p>
+          <p class="pin__res num">3.2M+</p>
+          <p class="pin__reslabel">social views · 731K+ LinkedIn</p>
+        </div>
+      </article>
+      <article class="pin" data-job="moment" data-medium="ground" style="--tint:var(--yellow);--tilt:-0.8deg">
+        <figure class="pin__photo">
+          <img src="img/ganesh.jpg" alt="Bappa Ki Savari" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Cars24 · 2026</p>
+          <h4 class="pin__ttl">Bappa Ki Savari</h4>
+          <p class="pin__why">A real role inside the moment, not a banner beside it.</p>
+          <p class="pin__res num">8M+</p>
+          <p class="pin__reslabel">organic views</p>
+        </div>
+      </article>
+      <article class="pin" data-job="brand" data-medium="films" style="--tint:var(--pink);--tilt:1.6deg">
+        <div class="pin__text pin__text--quiet">
+          <p class="pin__scr">Pre Delivery Inspection film</p>
+        </div>
+        <div class="pin__note">
+          <p class="pin__meta">Cars24 · 2026</p>
+          <p class="pin__why">Akbar and Birbal, horses traded for horsepower.</p>
+          <p class="pin__reslabel">brand film, led on distribution</p>
+        </div>
+      </article>
+      <article class="pin" data-job="brand" data-medium="social" style="--tint:var(--mint);--tilt:-1.1deg">
+        <div class="pin__text">
+          <p class="pin__big num">4</p>
+        </div>
+        <div class="pin__note">
+          <p class="pin__meta">Cars24 · 2026</p>
+          <h4 class="pin__ttl">Cars24 × Vijay Deverakonda</h4>
+          <p class="pin__why">Ranabaali, taken into the Telugu belt.</p>
+          <p class="pin__reslabel">markets: Telugu, Bengaluru, Hyderabad, Pune</p>
+        </div>
+      </article>
+      <article class="pin" data-job="creators" data-medium="social" style="--tint:var(--blue);--tilt:0.9deg">
+        <div class="pin__text">
+          <p class="pin__big num">25M+</p>
+        </div>
+        <div class="pin__note">
+          <p class="pin__meta">Spinny · 2024</p>
+          <h4 class="pin__ttl">India's Got Latent</h4>
+          <p class="pin__why">First sponsor in, before it was obvious.</p>
+          <p class="pin__reslabel">views · 1,032% search lift</p>
+        </div>
+      </article>
+      <article class="pin" data-job="trust" data-medium="films" style="--tint:var(--yellow);--tilt:-1.4deg">
+        <figure class="pin__photo">
+          <img src="img/godpromise.jpg" alt="God Promise, Sachin Tendulkar" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Spinny · 2025</p>
+          <h4 class="pin__ttl">God Promise, Sachin Tendulkar</h4>
+          <p class="pin__why">A promise needs a face people already trust.</p>
+          <p class="pin__res num">50M+</p>
+          <p class="pin__reslabel">views through influencer and meme amplification</p>
+        </div>
+      </article>
+      <article class="pin" data-job="creators" data-medium="social" style="--tint:var(--pink);--tilt:1.1deg">
+        <div class="pin__text">
+          <p class="pin__big num">200M+</p>
+        </div>
+        <div class="pin__note">
+          <p class="pin__meta">Spinny · 2024–25</p>
+          <h4 class="pin__ttl">The creator programme</h4>
+          <p class="pin__why">Twenty partnerships a month to over a hundred and fifty, with no agency layer.</p>
+          <p class="pin__reslabel">views in 16 months</p>
+        </div>
+      </article>
+      <article class="pin" data-job="creators" data-medium="social" style="--tint:var(--mint);--tilt:-0.8deg">
+        <div class="pin__text pin__text--quiet">
+          <p class="pin__scr">Premium creator collaborations</p>
+        </div>
+        <div class="pin__note">
+          <p class="pin__meta">Spinny · 2024–25</p>
+          <p class="pin__why">The standing top tier roster.</p>
+          <p class="pin__reslabel">across Instagram and YouTube</p>
+        </div>
+      </article>
+      <article class="pin" data-job="creators" data-medium="social" style="--tint:var(--blue);--tilt:1.6deg">
+        <figure class="pin__photo">
+          <img src="img/micro.jpg" alt="Micro creator partnerships" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Spinny · 2024–25</p>
+          <h4 class="pin__ttl">Micro creator partnerships</h4>
+          <p class="pin__why">#SpinnyCollab, the volume layer under the roster.</p>
+          <p class="pin__reslabel">the layer beneath the premium tier</p>
+        </div>
+      </article>
+      <article class="pin" data-job="growth" data-medium="social" style="--tint:var(--yellow);--tilt:-1.1deg">
+        <figure class="pin__photo">
+          <img src="img/partners.jpg" alt="Spinny Partners" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Spinny · 2024–25</p>
+          <h4 class="pin__ttl">Spinny Partners</h4>
+          <p class="pin__why">Let the dealers say it instead of the brand.</p>
+          <p class="pin__res num">20+</p>
+          <p class="pin__reslabel">dealer testimonial shoots across India</p>
+        </div>
+      </article>
+      <article class="pin" data-job="ground" data-medium="ground" style="--tint:var(--pink);--tilt:0.9deg">
+        <figure class="pin__photo">
+          <img src="img/sponsor.jpg" alt="Concerts and campuses" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Spinny · 2024–25</p>
+          <h4 class="pin__ttl">Concerts and campuses</h4>
+          <p class="pin__why">Be where the crowd already is.</p>
+          <p class="pin__reslabel">Papon · Satinder Sartaaj · JLN marathon · IIT Delhi · MDI Delhi</p>
+        </div>
+      </article>
+      <article class="pin" data-job="moment" data-medium="social" style="--tint:var(--mint);--tilt:-1.4deg">
+        <div class="pin__text pin__text--quiet">
+          <p class="pin__scr">Cricket Asia Cup</p>
+        </div>
+        <div class="pin__note">
+          <p class="pin__meta">Spinny · 2025</p>
+          <p class="pin__why">Topical, right through the tournament.</p>
+          <p class="pin__reslabel">real time content, 2025</p>
+        </div>
+      </article>
+      <article class="pin" data-job="brand" data-medium="owned" style="--tint:var(--blue);--tilt:1.1deg">
+        <figure class="pin__photo">
+          <img src="img/samay.jpg" alt="In house originals" loading="lazy" decoding="async">
+        </figure>
+        <div class="pin__note">
+          <p class="pin__meta">Spinny · 2024–25</p>
+          <h4 class="pin__ttl">In house originals</h4>
+          <p class="pin__why">Topical, trending and Pick of the Week, on owned channels.</p>
+          <p class="pin__reslabel">owned content formats</p>
+        </div>
+      </article>
+      <article class="pin" data-job="creators" data-medium="social" style="--tint:var(--yellow);--tilt:-0.8deg">
+        <div class="pin__text">
+          <p class="pin__big num">5M+</p>
+        </div>
+        <div class="pin__note">
+          <p class="pin__meta">EMotorad · 2026</p>
+          <h4 class="pin__ttl">Creator launch, Vyper</h4>
+          <p class="pin__why">A product launch carried by creators.</p>
+          <p class="pin__reslabel">views in the launch window · 32.9M across two months</p>
+        </div>
+      </article>
+      <article class="pin" data-job="brand" data-medium="owned" style="--tint:var(--pink);--tilt:1.6deg">
+        <div class="pin__text pin__text--quiet">
+          <p class="pin__scr">In house originals</p>
+        </div>
+        <div class="pin__note">
+          <p class="pin__meta">EMotorad · 2026</p>
+          <p class="pin__why">Cinematic owned content for a category still being explained.</p>
+          <p class="pin__reslabel">electric cycles</p>
+        </div>
+      </article>
+      <article class="pin" data-job="moment" data-medium="social" style="--tint:var(--mint);--tilt:-1.1deg">
+        <div class="pin__text">
+          <p class="pin__big num">+30%</p>
+        </div>
+        <div class="pin__note">
+          <p class="pin__meta">Rajasthan Royals · 2021–22</p>
+          <h4 class="pin__ttl">IPL match days</h4>
+          <p class="pin__why">In social, real time beats polished.</p>
+          <p class="pin__reslabel">year on year engagement lift</p>
+        </div>
+      </article>
+    </div>
+    <p class="fnone" id="fNone" hidden>Nothing in that combination. Try another filter.</p>
   </div>
 </section>
 
@@ -618,7 +913,7 @@ a{color:inherit}
       <div class="ev">
         <p class="yr">Nov 2026 — now</p>
         <h3>Emergent</h3>
-        <p class="ro">Influencer Marketing Specialist, Growth &amp; Marketing · Bangalore</p>
+        <p class="ro">Growth &amp; Marketing · Bangalore</p>
         <p>Creator programmes across global markets at an AI app builder, where creators are not one channel in the mix but the primary one.</p>
       </div>
       <div class="ev">
@@ -713,5 +1008,40 @@ a{color:inherit}
     var b = document.getElementById(id);
     if (b) b.addEventListener('click', function(){ copyMail(b); });
   });
+})();
+
+/* campaign filters */
+(function(){
+  var board = document.getElementById('board');
+  if (!board) return;
+  var pins  = Array.prototype.slice.call(board.querySelectorAll('.pin'));
+  var count = document.getElementById('fCount');
+  var none  = document.getElementById('fNone');
+  var state = { job:'all', medium:'all' };
+
+  function apply(){
+    var shown = 0;
+    pins.forEach(function(p){
+      var ok = (state.job === 'all' || p.dataset.job === state.job) &&
+               (state.medium === 'all' || p.dataset.medium === state.medium);
+      p.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = shown + ' of ' + pins.length + ' campaigns · newest first';
+    none.hidden = shown !== 0;
+  }
+
+  [['jobPills','job'],['medPills','medium']].forEach(function(pair){
+    var box = document.getElementById(pair[0]);
+    if (!box) return;
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('.pill');
+      if (!b) return;
+      state[pair[1]] = b.dataset[pair[1]];
+      box.querySelectorAll('.pill').forEach(function(x){ x.classList.toggle('on', x === b); });
+      apply();
+    });
+  });
+  apply();
 })();
 </script>
